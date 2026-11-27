@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<script>/* refresh = balik ke halaman awal */(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];var r=n?n.type==="reload":(performance.navigation&&performance.navigation.type===1);if(r)location.replace("index.html");})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kode Rahasia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --pink: #e8a0b4; --violet: #e0bb7e; --card: #140e10; --key: #2a1f22; --line: rgba(224,187,126,.45); }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: radial-gradient(90% 55% at 50% 100%,#4a3237,transparent 70%),linear-gradient(#0d0b0c,#1a1315);
+    font-family: 'Quicksand', system-ui, sans-serif; color: #fff; overflow: hidden; user-select: none;
+  }
+  .bg { position: fixed; inset: 0; pointer-events: none; }
+  .bg span { position: absolute; opacity: .13; animation: drift linear infinite; }
+  @keyframes drift { from { transform: translateY(0) rotate(0); } to { transform: translateY(-40px) rotate(18deg); } }
+
+  .card {
+    position: relative; width: min(100%, 360px); padding: 26px 22px 24px; text-align: center;
+    background: rgba(20,14,16,.88); border: 2px solid var(--line); border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .card.shake { animation: shake .5s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+
+  .lock { position: relative; width: 132px; height: 132px; margin: 0 auto 14px; }
+  .lock svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ring { animation: spin 20s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .icon { filter: drop-shadow(0 0 12px rgba(232,160,180,.55)); }
+  .shackle { transform-origin: 72px 52px; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .open .shackle { transform: translateY(-9px) rotate(-22deg); }
+  .open .icon { filter: drop-shadow(0 0 18px rgba(255,220,120,.8)); }
+
+  .dots { display: flex; justify-content: center; gap: 13px; margin-bottom: 22px; }
+  .dots i { width: 15px; height: 15px; border: 2.5px solid var(--pink); border-radius: 50%; transition: background .15s, transform .15s, box-shadow .15s, border-color .15s; }
+  .dots i.on { background: var(--pink); transform: scale(1.12); box-shadow: 0 0 10px rgba(232,160,180,.7); }
+  .dots.err i { border-color: #ff5d6c; background: #ff5d6c; box-shadow: 0 0 10px rgba(255,93,108,.7); }
+  .dots.ok i { border-color: #e0bb7e; background: #e0bb7e; box-shadow: 0 0 10px rgba(224,187,126,.8); }
+
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 8px; }
+  .pad button {
+    height: 58px; border: 1.5px solid var(--line); border-radius: 17px; cursor: pointer; color: #fff;
+    background: linear-gradient(180deg, #3a2a2e, var(--key)); font: 700 25px 'Quicksand', sans-serif;
+    transition: transform .1s, filter .1s;
+  }
+  .pad button:active { transform: scale(.93); filter: brightness(1.3); }
+  .pad button:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .pad .go { background: linear-gradient(135deg, #e8a0b4, #e0bb7e); border-color: #f6d9a8; color: #2a1518; font-size: 28px; }
+
+  .msg { margin-top: 20px; min-height: 36px; font: 700 25px 'Dancing Script', cursive; color: var(--pink); }
+  .hint { margin-top: 4px; font-size: 15px; font-weight: 600; color: #a89a98; }
+
+  .confetti { position: fixed; top: -30px; pointer-events: none; z-index: 5; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: .7; } }
+
+  @media (prefers-reduced-motion: reduce) { .ring, .bg span { animation: none; } .card.shake { animation: none; } }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Jost:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hitung-mundur.css">
+</head>
+<body>
+
+<div class="bg" id="bg" aria-hidden="true"></div>
+
+<main class="card" id="card">
+  <div class="lock" id="lock">
+    <svg class="ring" viewBox="0 0 132 132" aria-hidden="true">
+      <circle cx="66" cy="66" r="60" fill="none" stroke="#e0bb7e" stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/>
+    </svg>
+    <svg class="icon" viewBox="0 0 110 110" aria-hidden="true" style="inset:11px; width:110px; height:110px">
+      <defs><linearGradient id="lk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d9a8"/><stop offset="1" stop-color="#e8a0b4"/></linearGradient></defs>
+      <path class="shackle" d="M38 52V40a17 17 0 0 1 34 0V52" fill="none" stroke="#e8a0b4" stroke-width="10" stroke-linecap="round"/>
+      <rect x="28" y="50" width="54" height="42" rx="10" fill="url(#lk)"/>
+      <circle cx="55" cy="68" r="5.5" fill="#3a1a2c"/><rect x="53" y="70" width="4" height="9" rx="2" fill="#3a1a2c"/>
+    </svg>
+  </div>
+
+  <div class="dots" id="dots" aria-live="polite"></div>
+
+  <div class="pad" id="pad">
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <button data-k="del" aria-label="Hapus">&#9003;</button><button data-k="0">0</button><button class="go" data-k="ok" aria-label="Buka">&#10003;</button>
+  </div>
+
+  <p class="msg" id="msg"></p>
+  <p class="hint" id="hint"></p>
+</main>
+
+
+<script src="hitung-mundur.js"></script>
+<script>
+  // ====== PENGATURAN ======
+  const PIN       = '281106';             // GANTI dengan 6 digit kode kamu (misal tanggal lahir: ddmmyy)
+  const NEXT_PAGE = 'ulangtahun.html';    // halaman "selamat datang di 20" (setelah hitung mundur)
+  const HINT      = '6 digit kalo ngga tau bilang yaaw 🤗';
+  const LEN       = 6;
+  const COUNT_FROM = 5;                   // hitung mundur 5-4-3-2-1
+  // ========================
+
+  const $ = id => document.getElementById(id);
+  const dotsEl = $('dots'), msg = $('msg'), card = $('card');
+  let val = '', locked = false;
+  const IDLE = 'Hari ini tentang kamu, dan ada kejutan kecil dariku. ♥️.';
+
+  for (let i = 0; i < LEN; i++) dotsEl.appendChild(document.createElement('i'));
+  const dots = [...dotsEl.children];
+  msg.textContent = IDLE; $('hint').textContent = HINT;
+
+  // emoji samar di latar
+  const icons = ['💜', '🎉', '💗', '✨', '🎈', '🎀'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.textContent = icons[i % icons.length];
+    s.style.cssText = `left:${Math.random() * 95}%;top:${Math.random() * 92}%;font-size:${22 + Math.random() * 26}px;animation-duration:${5 + Math.random() * 6}s;animation-direction:alternate`;
+    $('bg').appendChild(s);
+  }
+
+  const paint = () => dots.forEach((d, i) => d.classList.toggle('on', i < val.length));
+  const say = t => msg.textContent = t;
+
+  function press(k) {
+    if (locked) return;
+    if (k === 'del') { val = val.slice(0, -1); paint(); say(IDLE); }
+    else if (k === 'ok') submit();
+    else if (val.length < LEN) { val += k; paint(); say(IDLE); }
+  }
+
+  function submit() {
+    if (val.length < LEN) { say('Isi ' + LEN + ' digit dulu ya 🥺'); return; }
+    if (val === PIN) return success();
+    locked = true;
+    dotsEl.classList.add('err'); card.classList.add('shake');
+    say('Hayoo kode jadian siapaa ituu 🥲');
+    if (navigator.vibrate) navigator.vibrate(200);
+    setTimeout(() => {
+      val = ''; paint(); dotsEl.classList.remove('err'); card.classList.remove('shake'); locked = false;
+    }, 700);
+  }
+
+  function success() {
+    locked = true;
+    dotsEl.classList.add('ok'); $('lock').classList.add('open');
+    say('Yeayyy, berhasil! Sekarang waktunya membuka kejutan spesialmu. ❤️');
+    const bits = ['🎉', '💗', '✨', '🎀', '🎈', '💜'];
+    for (let i = 0; i < 36; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti'; c.textContent = bits[i % bits.length];
+      c.style.left = Math.random() * 100 + 'vw'; c.style.fontSize = 16 + Math.random() * 18 + 'px';
+      c.style.animationDuration = 2 + Math.random() * 2 + 's'; c.style.animationDelay = Math.random() * .6 + 's';
+      document.body.appendChild(c);
+    }
+    setTimeout(startCountdown, 1500);
+  }
+
+  // hitung mundur 5, 4, 3, 2, 1 (animasi sama dengan hitungan di halaman pertama) -> halaman ulang tahun
+  function startCountdown() { hitungMundur(COUNT_FROM, () => { location.href = NEXT_PAGE; }); }
+
+  $('pad').addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); });
+  document.addEventListener('keydown', e => {
+    if (/^[0-9]$/.test(e.key)) press(e.key);
+    else if (e.key === 'Backspace') press('del');
+    else if (e.key === 'Enter') press('ok');
+  });
+</script>
+</body>
+</html>

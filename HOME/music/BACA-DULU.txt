@@ -1,0 +1,25 @@
+STRUKTUR FOLDER MUSIK
+=====================
+
+music/
+  playlist/      lagu untuk pemutar di halaman utama (kotak musik & jukebox)
+                   01-rapsodi-jkt48.mp3
+                   02-perfect-ed-sheeran.mp3
+                   03-selamat-ulang-tahun.mp3   <- BELUM ADA, taruh filenya di sini
+  ulang-tahun/   lagu latar halaman "selamat datang di 20" (ulangtahun.html)
+                   musik.mp3                    <- BELUM ADA, taruh filenya di sini
+  cadangan/      lagu yang belum dipakai di pemutar
+                   tulus.mp3
+                   backstreet-boys.mp3
+
+cover/
+  playlist/      sampul lagu, nama sama dengan lagunya (.jpg)
+                   01-rapsodi-jkt48.jpg
+                   02-perfect-ed-sheeran.jpg
+                   03-selamat-ulang-tahun.jpg   <- BELUM ADA (opsional)
+  cadangan/      sampul lagu yang belum dipakai
+
+CARA MENAMBAH LAGU KE PEMUTAR
+1. Taruh mp3 di music/playlist/ dan sampulnya di cover/playlist/ (nama sama).
+2. Di script.js, tambahkan satu baris di dalam "playlist":
+   { judul: "Judul Lagu", artis: "Nama Artis", src: "music/playlist/04-nama-lagu.mp3", cover: "cover/playlist/04-nama-lagu.jpg", notes: SOFT },

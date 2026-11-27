@@ -1,0 +1,17 @@
+/* Hitungan mundur bersama — desain SAMA dengan hitungan 3-2-1 di halaman pertama (index.html).
+   Dipakai: pin.html (menuju kue ulang tahun) & ulangtahun.html (menuju Kejutan pertama). */
+:root{--gold:#e0bb7e;--rose:#e8a0b4;--ink:#f4e9e2;--mute:#a89a98}
+.cdn{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:radial-gradient(70% 55% at 50% 50%,rgba(74,50,55,.92),rgba(13,11,12,.96));backdrop-filter:blur(8px);overflow:hidden;
+  opacity:0;animation:cdIn .45s ease forwards;user-select:none}
+@keyframes cdIn{to{opacity:1}}
+.cdl{font:400 14px Jost,system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:var(--mute);text-align:center;padding:0 20px}
+.cdw{position:relative;width:min(60vw,260px);height:min(60vw,260px);display:grid;place-items:center}
+.cdw b{font:500 clamp(110px,34vw,190px)/1 Cinzel,serif;background:linear-gradient(160deg,var(--rose),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(232,160,180,.55))}
+.cdw b.pop{animation:cdPop 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cdPop{0%{transform:scale(2.4);opacity:0}22%{opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(.78);opacity:0}}
+.cdw .rg{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);opacity:0;box-shadow:0 0 30px rgba(224,187,126,.45),inset 0 0 30px rgba(232,160,180,.25)}
+.cdw .rg.go{animation:cdRing 1s ease-out both}
+@keyframes cdRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cdw b.pop,.cdw .rg.go{animation:none;opacity:1}}

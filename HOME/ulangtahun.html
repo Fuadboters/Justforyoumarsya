@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<script>/* refresh = balik ke halaman awal */(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];var r=n?n.type==="reload":(performance.navigation&&performance.navigation.type===1);if(r)location.replace("index.html");})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Marsyaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#8a3b5a; --pink2:#ff7fa8; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { min-height: 100%; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+    padding: 16px 16px 40px; overflow-x: hidden; color: #f4e9e2;
+    background: radial-gradient(90% 55% at 50% 100%,#4a3237,transparent 70%),linear-gradient(#0d0b0c,#1a1315) fixed;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  svg { height: min(44vh, 440px); width: auto; max-width: 94vw; overflow: visible; animation: rise 1.4s cubic-bezier(.2,.9,.3,1.15) both; }
+  @keyframes rise { from { transform: translateY(40px) scale(.88); opacity: 0; } to { transform: none; opacity: 1; } }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick .45s ease-in-out infinite alternate; transition: opacity .35s; }
+  .off .flame { opacity: 0; animation: none; }
+  @keyframes flick { from { transform: scale(1,1) rotate(-3deg); } to { transform: scale(.92,1.1) rotate(3deg); } }
+  .bird { animation: bob 2.4s ease-in-out infinite alternate; }
+  .b2 { animation-delay: -1.2s; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+  .tw { transform-box: fill-box; transform-origin: center; animation: tw 2.6s ease-in-out infinite alternate; }
+  @keyframes tw { from { opacity: .15; transform: scale(.6); } to { opacity: 1; transform: scale(1.15); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  body:not(.show) svg, body:not(.show) #under { display: none; }
+
+  /* teks lirik di atas */
+  #lyrics { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 8px 0; }
+  .ly { margin: 0; font: 700 clamp(26px, 7.4vw, 58px)/1.18 'Poppins', sans-serif; transition: font-size .9s ease;
+    background: linear-gradient(90deg, #e8a0b4 0%, #e0bb7e 46%, #6f6462 54%, #6f6462 100%);
+    background-size: 220% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: fill 2.2s var(--d) ease-in-out forwards; }
+  @keyframes fill { to { background-position: 0 0; } }
+  @keyframes hue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(70deg); } }
+  #lyrics .q { margin-top: 28px; max-width: 420px; color: #f4e9e2; font-size: clamp(19px, 5vw, 25px); font-style: italic; font-weight: 500; line-height: 1.35;
+    transition: font-size .9s, margin .9s; animation: fade 1.4s 5.6s both; }
+  #lyrics .sg { margin-top: 8px; font-family: 'Dancing Script', cursive; font-size: 28px; font-weight: 700; color: #e0bb7e;
+    transition: font-size .9s, margin .9s; animation: fade 1.2s 6.8s both; }
+  .show .ly { font-size: clamp(22px, 6vw, 34px); }
+  .show #lyrics .q { margin-top: 10px; font-size: clamp(16px, 4.2vw, 20px); }
+  .show #lyrics .sg { margin-top: 4px; font-size: 22px; }
+
+  /* di bawah kue: bersiap -> hitung mundur */
+  #under { text-align: center; margin-top: 8px; min-height: 100px; animation: fade 1.2s .8s both; }
+  #prep { padding: 13px 26px; border: 0; border-radius: 999px; cursor: pointer; color: #2a1518; font: 700 16px 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e8a0b4, #e0bb7e); box-shadow: 0 6px 22px rgba(232,160,180,.4); animation: beat 1.6s ease-in-out infinite; }
+  @keyframes beat { 50% { transform: scale(1.05); } }
+  #prep:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  #count { font: 700 68px/1.1 'Dancing Script', cursive; color: #f4e9e2; }
+  #count.pop { animation: pop .9s ease-out; }
+  @keyframes pop { from { transform: scale(2.4); opacity: 0; } 35% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+  #count.done { font-size: 30px; color: #e8a0b4; animation: fade 1s both; }
+
+  /* teks ketuk buka kejutan (muncul di akhir) */
+  #surprise { display: none; margin: 14px auto 0; padding: 12px 26px; border: 1.5px solid #e0bb7e; border-radius: 999px; cursor: pointer;
+    background: rgba(224,187,126,.1); color: #f4e9e2; font: italic 500 22px 'Cormorant Garamond', Georgia, serif; letter-spacing: .5px; }
+  #surprise.in { display: inline-block; animation: fade 1.2s .8s both, beat 1.8s 2s ease-in-out infinite; }
+  #surprise:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  #smoke circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .off #smoke circle { animation: puff 2s ease-out forwards; }
+  .off #smoke circle:nth-child(2) { animation-delay: .25s; }
+  .off #smoke circle:nth-child(3) { animation-delay: .5s; }
+  @keyframes puff { from { opacity: .85; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-46px) scale(3.4); } }
+  .heart { position: fixed; bottom: -30px; pointer-events: none; animation: up linear forwards; }
+  @keyframes up { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+
+  /* ===== intro foto ===== */
+  body.intro { overflow: hidden; }
+  body.intro #lyrics, body.intro #cake, body.intro #under { display: none; }
+  .heart { z-index: 10; }
+  #intro { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 20px;
+    background: radial-gradient(90% 55% at 50% 100%,#4a3237,transparent 70%),linear-gradient(#0d0b0c,#1a1315); transition: opacity .9s ease; }
+  #intro.out { opacity: 0; pointer-events: none; }
+  #itext { font: 700 36px/1.2 'Dancing Script', cursive; color: #e0bb7e; text-align: center; }
+  #istart { padding: 13px 26px; border: 0; border-radius: 999px; cursor: pointer; color: #2a1518; font: 700 16px 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e8a0b4, #e0bb7e); box-shadow: 0 6px 22px rgba(232,160,180,.4); animation: beat 1.6s ease-in-out infinite; }
+  #istart:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  #intro.playing #itext, #intro.playing #istart { display: none; }
+  #intro:not(.playing) #frame, #intro:not(.playing) #dots { display: none; }
+  #frame { position: relative; width: min(78vw, 340px, calc((100vh - 190px) * .8)); padding: 12px 12px 46px; border-radius: 4px; background: #fff8f3;
+    box-shadow: 0 18px 50px rgba(0,0,0,.55); opacity: 0; transform: translateY(26px) rotate(var(--rot, 0deg)) scale(.94);
+    transition: opacity .6s ease, transform .9s cubic-bezier(.2,.9,.3,1.1); }
+  #frame.in { opacity: 1; transform: translateY(0) rotate(var(--rot, 0deg)) scale(1); }
+  #frame::before { content: ""; position: absolute; top: -11px; left: 50%; width: 92px; height: 24px; transform: translateX(-50%) rotate(-3deg);
+    background: rgba(232,160,180,.6); border-radius: 2px; }
+  #pimg { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; background: #eadcd6; }
+  #pcap { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font: 700 22px 'Dancing Script', cursive; color: #8a3b5a; }
+  #dots { display: flex; gap: 8px; }
+  #dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(244,233,226,.25); transition: background .4s, transform .4s; }
+  #dots i.on { background: #e0bb7e; transform: scale(1.3); }
+  @media (prefers-reduced-motion: reduce) { *, .heart { animation: none !important; } }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Jost:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hitung-mundur.css">
+</head>
+<body class="intro">
+
+<audio id="au" loop preload="auto"></audio>
+
+<section id="intro">
+  <p id="itext">untuk Marsya 🤍</p>
+  <button id="istart" type="button" hidden>ketuk untuk mulai ♡</button>
+  <div id="frame"><img id="pimg" alt="Foto Marsya"><div id="pcap"></div></div>
+  <div id="dots"></div>
+</section>
+
+<section id="lyrics">
+  <h1 class="ly" style="--d:.4s">selamat datang di 20</h1>
+  <h1 class="ly" style="--d:2.9s">Marsya!</h1>
+  <p class="q">segala doa yang baik adanya untukmu dan mimpimu yang mulia</p>
+  <span class="sg">~Hindia</span>
+</section>
+
+<svg id="cake" viewBox="0 0 400 460" role="img" aria-label="Kue ulang tahun pink dengan tulisan Happy Birthday Marsyaa">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ff8fc2" stop-opacity=".38"/><stop offset="1" stop-color="#ff8fc2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fglow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="body" x1="0" x2="1">
+      <stop offset="0" stop-color="#e8628f"/><stop offset=".14" stop-color="#ff8fb7"/><stop offset=".42" stop-color="#ffc4d9"/>
+      <stop offset=".62" stop-color="#ffb0cb"/><stop offset=".9" stop-color="#f77aa5"/><stop offset="1" stop-color="#e05a89"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe6ef"/></linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd9e6"/></linearGradient>
+    <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".6" stop-color="#ffd35c"/><stop offset="1" stop-color="#fff6c8"/></linearGradient>
+    <path id="st" d="M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z"/>
+    <path id="t1" d="M118 309Q200 325 282 309"/>
+    <path id="t2" d="M120 345Q200 361 280 345"/>
+    <g id="fl">
+      <ellipse cx="-9" cy="4" rx="6" ry="2.6" fill="#b9e2c2" transform="rotate(-25 -9 4)"/>
+      <ellipse cx="9" cy="4" rx="6" ry="2.6" fill="#b9e2c2" transform="rotate(25 9 4)"/>
+      <g fill="#fff" stroke="#ffbcd3" stroke-width=".9">
+        <ellipse cy="-5" rx="3.6" ry="5"/><ellipse cy="-5" rx="3.6" ry="5" transform="rotate(72)"/>
+        <ellipse cy="-5" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cy="-5" rx="3.6" ry="5" transform="rotate(216)"/>
+        <ellipse cy="-5" rx="3.6" ry="5" transform="rotate(288)"/>
+      </g>
+      <circle r="2.4" fill="#ffd45e"/>
+    </g>
+    <g id="bird">
+      <path d="M-14 -10L-36 -4-31 -14-37 -17-14 -19Z" fill="#fbf3f6" stroke="#e9d6df"/>
+      <path d="M-16 -8C-18 -26 4 -34 14 -22 20 -14 14 -4 2 -2-6 0-12 0-16 -8Z" fill="#fff" stroke="#e9d6df"/>
+      <path d="M-12 -14C-6 -30 10 -28 14 -18 4 -16-4 -10-12 -14Z" fill="#fdeef4" stroke="#e9d6df"/>
+      <circle cx="14" cy="-28" r="7" fill="#fff" stroke="#e9d6df"/>
+      <path d="M20 -29L28 -26 20 -24Z" fill="#ffab5e"/>
+      <circle cx="16.5" cy="-29.5" r="1.5" fill="#5a2a3c"/>
+      <circle cx="16" cy="-25" r="2.4" fill="#ff9fc0" opacity=".6"/>
+      <path d="M-2 -2V3M4 -2V3" stroke="#ffab5e" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- cahaya & bintang -->
+  <circle cx="200" cy="250" r="215" fill="url(#glow)"/>
+  <g fill="#fff" stroke="#ffb3cc" stroke-width="1">
+    <g transform="translate(42 120)"><use href="#st" class="tw"/></g>
+    <g transform="translate(360 140)"><use href="#st" class="tw" style="animation-delay:-1s"/></g>
+    <g transform="translate(62 300)"><use href="#st" class="tw" style="animation-delay:-.5s"/></g>
+    <g transform="translate(352 330)"><use href="#st" class="tw" style="animation-delay:-1.6s"/></g>
+    <g transform="translate(112 66)"><use href="#st" class="tw" style="animation-delay:-2s"/></g>
+    <g transform="translate(300 58)"><use href="#st" class="tw" style="animation-delay:-.2s"/></g>
+  </g>
+
+  <!-- dudukan kue -->
+  <path d="M178 410Q196 420 190 438H210Q204 420 222 410Z" fill="#ffe1ec" stroke="#ffc3d7"/>
+  <ellipse cx="200" cy="440" rx="64" ry="9" fill="#ffd0e0" stroke="#ffbcd3"/>
+  <ellipse cx="200" cy="398" rx="178" ry="24" fill="#f3b6cb"/>
+  <ellipse cx="200" cy="392" rx="178" ry="24" fill="url(#plate)" stroke="#ffc9dc" stroke-width="2"/>
+
+  <!-- tingkat bawah -->
+  <path d="M62 268V372A138 20 0 0 0 338 372V268Z" fill="url(#body)"/>
+  <ellipse cx="200" cy="268" rx="138" ry="20" fill="#ffd0e0"/>
+
+  <!-- tingkat atas -->
+  <path d="M112 206V262A88 14 0 0 0 288 262V206Z" fill="url(#body)"/>
+  <ellipse cx="200" cy="206" rx="88" ry="14" fill="#ffdbe8"/>
+  <g id="dr2"></g><g id="sh2"></g>
+  <path d="M112 232Q200 260 288 232V246Q200 274 112 246Z" fill="#ff6f9c"/>
+  <path d="M112 234Q200 262 288 234" fill="none" stroke="#ffb3cc" stroke-width="1.5"/>
+  <g>
+    <path d="M200 254C168 222 146 250 174 264 186 268 196 260 200 254Z" fill="#ff7aa5"/>
+    <path d="M200 254C232 222 254 250 226 264 214 268 204 260 200 254Z" fill="#ff7aa5"/>
+    <path d="M192 252C176 238 164 250 176 258" fill="none" stroke="#ffc0d6" stroke-width="2" stroke-linecap="round"/>
+    <path d="M208 252C224 238 236 250 224 258" fill="none" stroke="#ffc0d6" stroke-width="2" stroke-linecap="round"/>
+    <path d="M196 260L180 280 191 277 196 284Z" fill="#f0527f"/>
+    <path d="M204 260L220 280 209 277 204 284Z" fill="#f0527f"/>
+    <ellipse cx="200" cy="256" rx="7" ry="8" fill="#f0527f"/>
+  </g>
+
+  <!-- krim tingkat bawah -->
+  <g id="dr1"></g><g id="sh1"></g>
+
+  <!-- pita nama di tengah kue -->
+  <path d="M88 291Q200 311 312 291V357Q200 377 88 357Z" fill="#e0608f" opacity=".22"/>
+  <path d="M88 288Q200 308 312 288V354Q200 374 88 354Z" fill="#fff" stroke="#ffbcd3" stroke-width="2"/>
+  <path d="M97 296Q200 315 303 296V346Q200 365 97 346Z" fill="none" stroke="#ffc9dc" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <text font-family="'Dancing Script', cursive" font-weight="600" font-size="20" fill="#d4608c" text-anchor="middle"><textPath href="#t1" startOffset="50%">Happy Birthday</textPath></text>
+  <text font-family="'Dancing Script', cursive" font-weight="700" font-size="33" fill="#8a3b5a" text-anchor="middle"><textPath href="#t2" startOffset="50%">Marsyaa</textPath></text>
+
+  <!-- bunga -->
+  <use href="#fl" transform="translate(88 270) scale(1.15)"/><use href="#fl" transform="translate(114 281) scale(.8)"/>
+  <use href="#fl" transform="translate(312 270) scale(1.15)"/><use href="#fl" transform="translate(286 281) scale(.8)"/>
+
+  <!-- lilin -->
+  <rect x="196" y="156" width="8" height="50" rx="3" fill="#fff" stroke="#ffd0e0"/>
+  <path d="M196 168l8-5M196 180l8-5M196 192l8-5M196 204l8-5" stroke="#ff9fc0" stroke-width="3"/>
+  <path d="M200 150V156" stroke="#5a3a3a" stroke-width="1.5"/>
+  <g class="flame">
+    <circle cx="200" cy="140" r="34" fill="url(#fglow)"/>
+    <path d="M200 124C213 138 211 152 200 152 189 152 187 138 200 124Z" fill="url(#flameG)"/>
+    <ellipse cx="200" cy="145" rx="3.5" ry="5.5" fill="#fff"/>
+  </g>
+  <g id="smoke" fill="#f4e8ee"><circle cx="200" cy="148" r="4"/><circle cx="197" cy="148" r="3"/><circle cx="203" cy="148" r="3"/></g>
+
+  <!-- sepasang burung -->
+  <g transform="translate(150 206)"><g class="bird"><use href="#bird"/></g></g>
+  <g transform="translate(250 206) scale(-1 1)"><g class="bird b2"><use href="#bird"/></g></g>
+</svg>
+
+<div id="under">
+  <button id="prep" type="button">Bersiap-siap untuk tiup kue 🎂</button>
+  <div id="count" aria-live="assertive"></div>
+  <button id="surprise" type="button">✦ ketuk buka kejutan ✦</button>
+</div>
+
+
+<script src="hitung-mundur.js"></script>
+<script>
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+
+  // krim meleleh: pil putih + pita krim di tepi atas
+  function drips(id, cx, cy, rx, ry, n, lens) {
+    const g = $(id), w = 2 * rx / n;
+    const rim = x => cy + ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
+    for (let i = 0; i < n; i++) {
+      const x = cx - rx + i * w + w * .12, L = lens[i % lens.length], y = rim(x + w * .38) - 4;
+      el('rect', { x, y: y + 3, width: w * .76, height: L + 4, rx: w * .38, fill: '#e0608f', opacity: .18 }, g);
+      el('rect', { x, y, width: w * .76, height: L, rx: w * .38, fill: 'url(#cream)' }, g);
+    }
+    let d = '';
+    for (let a = 0; a <= Math.PI + .01; a += Math.PI / 40)
+      d += (d ? ' L' : 'M') + (cx - rx * Math.cos(a)) + ' ' + (cy + ry * Math.sin(a));
+    el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 12, 'stroke-linecap': 'round' }, g);
+  }
+  // kerang krim di dasar tingkat
+  function shells(id, cx, cy, rx, ry, n, r) {
+    const g = $(id);
+    for (let i = 0; i <= n; i++) {
+      const a = Math.PI * i / n, x = cx - rx * Math.cos(a), y = cy + ry * Math.sin(a) - r * .3;
+      el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: '#ffc3d7', 'stroke-width': 1.5 }, g);
+      el('circle', { cx: x, cy: y, r: r * .42, fill: '#ffd9e7' }, g);
+    }
+  }
+  drips('dr1', 200, 268, 138, 20, 14, [18, 32, 14, 26, 22, 36, 16]);
+  shells('sh1', 200, 372, 138, 20, 20, 8);
+  drips('dr2', 200, 206, 88, 14, 9, [12, 22, 10, 18, 14]);
+  shells('sh2', 200, 262, 88, 14, 13, 6.5);
+
+  // ===== musik otomatis (pemutar tidak ditampilkan) =====
+  // Taruh lagunya di music/ulang-tahun/ dengan nama musik.mp3 (atau ubah nama filenya di sini).
+  const MUSIC_SRC = 'music/ulang-tahun/musik.mp3';
+  const au = $('au');
+  au.src = MUSIC_SRC;
+  const playMusic = () => au.play().catch(() => {});
+
+  // ===== kue muncul di detik ke-10 =====
+  const CAKE_AT = 10;   // detik; mengikuti waktu lagu kalau lagu sedang diputar
+  let t0 = performance.now(), watch;
+  const clock = () => (!au.paused && au.currentTime > 0) ? au.currentTime : (performance.now() - t0) / 1000;
+  // dipanggil saat halaman utama (lirik + kue) mulai tampil: musik mulai dari awal, hitungan kue mulai dari 0
+  function startMain() {
+    document.body.classList.remove('intro');
+    t0 = performance.now();
+    try { au.currentTime = 0; } catch (e) {}
+    playMusic();
+    watch = setInterval(() => {
+      if (clock() >= CAKE_AT) { clearInterval(watch); document.body.classList.add('show'); }
+    }, 200);
+  }
+
+  // ===== bersiap-siap -> hitung mundur 3, 2, 1 -> lilin padam otomatis =====
+  const cake = $('cake'), count = $('count'), prep = $('prep'), surprise = $('surprise');
+  const NEXT_PAGE = 'pesan.html';   // halaman pesan ulang tahun, lalu lanjut ke kejutan (kotak musik)
+  prep.addEventListener('click', () => {
+    prep.hidden = true;
+    if (au.paused) playMusic();
+    let n = 3;
+    const show = t => { count.className = ''; void count.offsetWidth; count.className = 'pop'; count.textContent = t; };
+    show(n);
+    const iv = setInterval(() => {
+      n--;
+      if (n > 0) { show(n); return; }
+      clearInterval(iv);
+      cake.classList.add('off');
+      for (let i = 0; i < 18; i++) heart();
+      count.className = 'done'; count.textContent = 'Selamat ulang tahun, Marsya! 🎉';
+      surprise.classList.add('in');     // muncul tulisan "ketuk buka kejutan"
+    }, 1000);
+  });
+  surprise.addEventListener('click', () => {
+    surprise.disabled = true;
+    hitungMundur(3, () => { location.href = NEXT_PAGE; });   // 3-2-1, animasi sama dengan hitungan di halaman pertama
+  });
+
+  function heart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['💗', '🌸', '🤍', '🎀'][Math.floor(Math.random() * 4)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = 14 + Math.random() * 18 + 'px';
+    h.style.animationDuration = 4 + Math.random() * 4 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8500);
+  }
+  setInterval(heart, 1400);
+
+  // ===== intro foto: tampil satu-satu, lalu masuk ke halaman ulang tahun =====
+  // Taruh foto di folder foto/ (foto/1.jpg, foto/2.jpg, ...). Foto yang tidak ada dilewati otomatis.
+  // Kalau tidak ada foto sama sekali, langsung ke halaman ulang tahun seperti biasa.
+  const PHOTOS = [
+    { src: 'foto/1.jpg', cap: 'sayangku' },
+    { src: 'foto/2.jpg', cap: 'cintaku' },
+    { src: 'foto/3.jpg', cap: '' },
+    { src: 'foto/4.jpg', cap: '' },
+    { src: 'foto/5.jpg', cap: '' },
+    { src: 'foto/6.jpg', cap: '' }
+  ];
+  const SHOW_MS = 3600;   // lama tiap foto tampil
+  const intro = $('intro'), frame = $('frame'), pimg = $('pimg'), pcap = $('pcap'), istart = $('istart'), dots = $('dots');
+  const loadPhoto = p => new Promise(res => { const i = new Image(); i.onload = () => res(p); i.onerror = () => res(null); i.src = p.src; });
+
+  Promise.all(PHOTOS.map(loadPhoto)).then(list => {
+    const ok = list.filter(Boolean);
+    if (!ok.length) { intro.remove(); startMain(); return; }
+    ok.forEach(() => dots.appendChild(document.createElement('i')));
+    istart.hidden = false;
+    istart.addEventListener('click', () => {
+      // buka kunci audio dari ketukan ini supaya lagu bisa jalan otomatis nanti
+      au.play().then(() => { au.pause(); au.currentTime = 0; }).catch(() => {});
+      intro.classList.add('playing');
+      let i = 0;
+      const next = () => {
+        if (i >= ok.length) {
+          frame.classList.remove('in');
+          intro.classList.add('out');
+          setTimeout(() => { intro.remove(); startMain(); }, 900);
+          return;
+        }
+        const p = ok[i];
+        frame.classList.remove('in');
+        setTimeout(() => {
+          pimg.src = p.src; pcap.textContent = p.cap || '';
+          frame.style.setProperty('--rot', (Math.random() * 6 - 3).toFixed(1) + 'deg');
+          [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+          void frame.offsetWidth;
+          frame.classList.add('in');
+          i++;
+          setTimeout(next, SHOW_MS);
+        }, i ? 600 : 0);
+      };
+      next();
+    });
+  });
+</script>
+</body>
+</html>

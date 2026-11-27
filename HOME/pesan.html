@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<script>/* refresh = balik ke halaman awal */(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];var r=n?n.type==="reload":(performance.navigation&&performance.navigation.type===1);if(r)location.replace("index.html");})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0c">
+<title>Selamat Ulang Tahun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --gold:#e0bb7e; --rose:#e8a0b4; --ink:#f4e9e2; --mute:#a89a98; --card:#140e10; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(90% 55% at 50% 100%,#4a3237,transparent 70%),linear-gradient(#0d0b0c,#1a1315) fixed;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--ink); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* LAYAR AWAL */
+  .intro { text-align: center; padding: 24px; transition: opacity .6s, transform .6s; }
+  .intro .gift { font-size: 84px; display: inline-block; animation: bob 1.8s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(232,160,180,.45)); }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+  .intro p { margin: 14px 0 22px; font: 700 34px/1.2 'Dancing Script', cursive; color: var(--gold); }
+  .btn {
+    background: linear-gradient(135deg, var(--rose), var(--gold)); color: #2a1518; border: 0; cursor: pointer;
+    font: 700 16px 'Poppins', sans-serif; padding: 13px 28px; border-radius: 999px;
+    box-shadow: 0 6px 22px rgba(232,160,180,.4); transition: transform .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .intro.gone { opacity: 0; transform: scale(.8); pointer-events: none; position: absolute; }
+
+  /* KARTU PESAN */
+  .card {
+    position: absolute; width: min(90vw, 440px);
+    background: rgba(20,14,16,.88); color: var(--ink);
+    border: 2px solid rgba(224,187,126,.45);
+    border-radius: 22px; padding: 28px 24px 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(232,160,180,.12);
+    transform: scale(.3) translateY(80px); opacity: 0; pointer-events: none;
+    transition: transform .9s cubic-bezier(.2,1.25,.3,1), opacity .4s;
+  }
+  .card.show { transform: scale(1) translateY(0); opacity: 1; pointer-events: auto; }
+  .card::before { content: ""; position: absolute; inset: 8px; border: 1px dashed rgba(224,187,126,.28); border-radius: 15px; pointer-events: none; }
+  .card h1 {
+    font: 700 clamp(26px, 7vw, 32px)/1.25 'Dancing Script', cursive; margin-bottom: 14px; text-align: center;
+    background: linear-gradient(90deg, var(--rose), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .card .msg {
+    font-size: 1.15rem; line-height: 1.7; white-space: pre-wrap;
+    height: min(50vh, 360px); overflow-y: auto; padding-right: 8px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(224,187,126,.4) transparent;
+  }
+  .card .foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 14px; min-height: 44px; }
+  .again {
+    background: none; border: 1px solid var(--gold); color: var(--gold); border-radius: 999px;
+    padding: 8px 18px; font: italic 500 1.05rem 'Cormorant Garamond', Georgia, serif; cursor: pointer;
+    opacity: 0; transition: opacity .6s, background .2s, color .2s;
+  }
+  .again:hover { background: var(--gold); color: #2a1518; }
+  .again:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .next { display: none; }
+  .next.on { display: inline-block; animation: fade 1.2s both, beat 1.8s 1.4s ease-in-out infinite; }
+  .again.on { opacity: 1; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes beat { 50% { transform: scale(1.05); } }
+
+  /* CONFETTI & BALON */
+  .bit { position: fixed; top: -20px; z-index: 20; pointer-events: none; animation: fall var(--d, 4s) linear forwards; }
+  @keyframes fall { to { transform: translate(var(--x, 0), 110vh) rotate(var(--r, 360deg)); opacity: .9; } }
+  .balloon { position: fixed; bottom: -60px; z-index: 1; pointer-events: none; font-size: var(--s, 40px); animation: up var(--d, 8s) ease-in forwards; }
+  @keyframes up { to { transform: translate(var(--x, 0), -115vh); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro .gift, .next.on { animation: none; }
+    .bit, .balloon { display: none; }
+    .card { transition-duration: .2s; }
+  }
+</style>
+<link rel="stylesheet" href="hitung-mundur.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Jost:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+<div class="intro" id="intro">
+  <div class="gift" aria-hidden="true">🎁</div>
+  <p>Ada pesan spesial untukmu</p>
+  <button class="btn" id="open" type="button">Buka pesan</button>
+</div>
+
+<article class="card" id="card" aria-live="polite">
+  <h1 id="title"></h1>
+  <div class="msg" id="msg"></div>
+  <div class="foot">
+    <button class="btn next" id="next" type="button">✦ ketuk buka kejutan ✦</button>
+    <button class="again" id="again" type="button">Baca lagi</button>
+  </div>
+</article>
+
+<script src="hitung-mundur.js"></script>
+<script>
+(() => {
+  // ====== UBAH ISI DI SINI ======
+  const JUDUL = "Selamat ulang tahun, sayangkuuu. ❤️";
+  const ISI = `Semoga panjang umur, selalu diberikan kesehatan, dilancarkan segala urusannya, dimudahkan setiap langkahnya, dan dilimpahkan rezeki yang berkah serta nggak pernah putus.
+
+Semoga apa pun yang sedang kamu usahakan bisa tercapai satu per satu. Semoga segala impian dan harapanmu perlahan menjadi kenyataan. Semoga selalu dikelilingi orang-orang baik, dipertemukan dengan banyak kebahagiaan, dan dijauhkan dari segala hal yang bisa menyakiti hatimu.
+
+Kalau suatu hari nanti ada hal yang nggak berjalan sesuai keinginanmu, semoga kamu selalu diberi kekuatan dan kesabaran untuk melewatinya. Jangan lupa bahagia, jangan terlalu keras sama diri sendiri, dan jangan lupa istirahat kalau memang sudah lelah.
+
+Aku juga berdoa semoga semakin bertambah usiamu, semakin banyak hal baik yang datang dalam hidupmu. Semoga senyummu selalu terjaga, hatimu selalu tenang, dan setiap langkahmu senantiasa berada dalam lindungan Allah.
+
+Aamiin ya Rabbal Alamin. ❤️`;
+  const KECEPATAN = 20;                     // milidetik per huruf (makin kecil makin cepat)
+  const NEXT_PAGE = 'index.html#kejutan';   // halaman berikutnya: kejutan (kotak musik)
+  // ==============================
+
+  const $ = id => document.getElementById(id);
+  const intro = $('intro'), card = $('card'), title = $('title'), msg = $('msg'), again = $('again'), next = $('next');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let typer = null;
+
+  function confetti(n) {
+    if (reduce) return;
+    const colors = ['#e0bb7e', '#e8a0b4', '#f4e9e2', '#f6d9a8', '#eeb0c1'];
+    const shapes = ['■', '●', '♥', '▲'];
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('span');
+      el.className = 'bit';
+      el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (8 + Math.random() * 12) + 'px';
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.setProperty('--d', (3 + Math.random() * 3) + 's');
+      el.style.setProperty('--x', ((Math.random() - .5) * 160) + 'px');
+      el.style.setProperty('--r', (Math.random() * 720) + 'deg');
+      el.style.animationDelay = (Math.random() * 1.2) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7500);
+    }
+  }
+
+  function balloons(n) {
+    if (reduce) return;
+    const b = ['🎈', '🎈', '🎈'];
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('span');
+      el.className = 'balloon';
+      el.textContent = b[i % b.length];
+      el.style.left = (5 + Math.random() * 90) + 'vw';
+      el.style.setProperty('--s', (32 + Math.random() * 28) + 'px');
+      el.style.setProperty('--d', (7 + Math.random() * 4) + 's');
+      el.style.setProperty('--x', ((Math.random() - .5) * 80) + 'px');
+      el.style.animationDelay = (Math.random() * 1.5) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 13000);
+    }
+  }
+
+  function type(str, done) {
+    const chars = Array.from(str);
+    let i = 0;
+    msg.textContent = '';
+    msg.scrollTop = 0;
+    clearInterval(typer);
+    typer = setInterval(() => {
+      msg.textContent += chars[i++];
+      msg.scrollTop = msg.scrollHeight;
+      if (i >= chars.length) { clearInterval(typer); done && done(); }
+    }, KECEPATAN);
+  }
+
+  function play() {
+    again.classList.remove('on');
+    next.classList.remove('on');
+    title.textContent = JUDUL;
+    msg.textContent = '';
+    card.classList.add('show');
+    confetti(70);
+    balloons(8);
+    setTimeout(() => type(ISI, () => { again.classList.add('on'); next.classList.add('on'); }), 900);
+  }
+
+  $('open').addEventListener('click', () => {
+    intro.classList.add('gone');
+    if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
+    play();
+  });
+
+  again.addEventListener('click', () => {
+    clearInterval(typer);
+    card.classList.remove('show');
+    setTimeout(play, 500);
+  });
+
+  next.addEventListener('click', () => {
+    next.disabled = true; again.disabled = true;
+    clearInterval(typer);
+    hitungMundur(3, () => { location.href = NEXT_PAGE; });   // 3-2-1 sama seperti halaman lain
+  });
+})();
+</script>
+</body>
+</html>
